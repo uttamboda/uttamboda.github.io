@@ -24,6 +24,7 @@ a:hover { color: var(--accent-dark); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
 .brand span { color: var(--accent); }
+.brand img { vertical-align: middle; margin-right: 10px; }
 .nav-links { display: flex; gap: 26px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: .95rem; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
@@ -85,12 +86,14 @@ form .btn { margin-top: 18px; }
 .site-footer { background: #0F172A; color: #CBD5E1; padding: 40px 0 28px; font-size: .92rem; }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; color: #fff; }
+.footer-logo { display: block; margin-bottom: 20px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; margin-bottom: 18px; }
 .site-footer p { margin-bottom: 6px; }
 
 /* Responsive */
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav-toggle { display: block; }
+  .brand { font-size: 1rem; }
   .nav-links {
     display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff;
     flex-direction: column; align-items: flex-start; gap: 0; border-bottom: 1px solid var(--border);
@@ -103,3 +106,33 @@ form .btn { margin-top: 18px; }
   .contact-grid { grid-template-columns: 1fr; }
   .details-table th { width: 40%; }
 }
+
+/* Modern refresh */
+:root { --accent: #0B5ED7; --accent-dark: #0A2A6B; --text: #0F1B3D; --muted: #4B5875; --border: #E3E9F5; --bg-soft: #F5F8FE; --grad: linear-gradient(135deg, #0A2A6B 0%, #0B5ED7 60%, #1590FF 100%); }
+section { scroll-margin-top: 68px; padding: 80px 0; }
+.site-header { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hero, .page-head { background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.18), transparent 45%), var(--grad); color: #fff; border: 0; }
+.hero { padding: 104px 0; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); letter-spacing: -.02em; }
+.hero p, .page-head p { color: #E3EEFF; }
+.btn { border-radius: 999px; padding: 12px 26px; border: 1.5px solid transparent; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(10,42,107,.22); }
+.btn-outline { border-color: var(--accent); }
+.hero .btn, .cta .btn { background: #fff; color: var(--accent-dark); }
+.hero .btn-outline, .cta .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.65); }
+.hero .btn-outline:hover, .cta .btn-outline:hover { background: rgba(255,255,255,.14); color: #fff; }
+.section-title { font-size: 2rem; letter-spacing: -.01em; }
+.section-title::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; background: var(--grad); margin-top: 10px; }
+.card { border-radius: 18px; box-shadow: 0 4px 18px rgba(10,42,107,.06); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(10,42,107,.13); border-color: #B9D3FF; }
+.badge { display: inline-block; background: #E7F7ED; color: #166534; font-size: .75rem; font-weight: 700; padding: 2px 11px; border-radius: 999px; margin-bottom: 12px; }
+.icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 13px; background: #E8F1FF; color: var(--accent); font-weight: 700; font-size: 1.25rem; margin-bottom: 16px; }
+.details-table { border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.details-table tr:last-child > * { border-bottom: 0; }
+.cta { background: var(--grad); color: #fff; text-align: center; }
+.cta h2 { font-size: 2rem; margin-bottom: 8px; }
+.cta p { color: #E3EEFF; margin-bottom: 26px; }
+.cta .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+form input, form textarea { border-radius: 10px; }
+@media (max-width: 900px) { .hero { padding: 60px 0; } section { padding: 56px 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .card { transition: none; } }
